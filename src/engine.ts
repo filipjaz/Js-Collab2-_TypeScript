@@ -51,8 +51,10 @@ interface Sukces_reguly {
 }
 interface Odmowa_reguly {
   sukces: false;
-  zmiany: ZmianyStanu;
+  komunikat: string;
 }
+
+type RezultatReguly=Sukces_reguly | Odmowa_reguly;
 
 
  export function stanPoczatkowy(): Stan_gry {
@@ -100,7 +102,7 @@ function wynikSukcesu(stan: Stan_gry, zmiany: ZmianyStanu, komunikat: string): W
   return { stan: nowy, komunikat: komunikat + " Pozostala energia: " + nowy.energia + "." };
 }
 
-function wykonaujRegule(stan: Stan_gry,komenda: string): RezultatReguly{
+function wykonajRegule(stan: Stan_gry,komenda: string): RezultatReguly{
    switch (komenda) {
     case "lewo":
     case "prawo": {

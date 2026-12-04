@@ -4,13 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ucieczka z serwerowni</title>
-  <script src="./engine.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script type="module" src="../dist/app.js"></script>
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
-  <h1>Ucieczka z serwerowni</h1>
-  <p>Otwórz konsolę dewelopera (F12 → Console) i wpisz <code>gra.pomoc()</code>.</p>
-  <p>Podobno za wyjsciem jest jeszcze Kaszubownia, a w niej Filip Jażewicz.</p>
-  <p>Instrukcja gry oraz zapisu i wczytania postępu znajduje się w README.md.</p>
+  <main>
+    <h1>Ucieczka z serwerowni</h1>
+
+    <h2>Stan gry</h2>
+    <p>Pomieszczenie: <span id="pokoj">Recepcja</span></p>
+    <p>Energia: <span id="energia">10 / 10</span></p>
+    <p>Karta dostępu: <span id="karta">Nie</span></p>
+    <p>Bezpiecznik: <span id="bezpiecznik">Nie</span></p>
+    <p>Zasilanie: <span id="zasilanie">Wyłączone</span></p>
+    <p>Kaszubowanie: <span id="kaszubowanie">Nie</span></p>
+
+    <h2>Poruszanie się</h2>
+    <button id="lewo">W lewo</button>
+    <button id="prawo">W prawo</button>
+
+    <h2>Akcje</h2>
+    <button id="karta-akcja">Zabierz kartę</button>
+    <button id="bezpiecznik-akcja">Zabierz bezpiecznik</button>
+    <button id="napraw">Napraw zasilanie</button>
+    <button id="wyjdz">Otwórz wyjście</button>
+    <button id="kaszubuj">Kaszubuj</button>
+
+    <h2>Komunikat</h2>
+    <p id="komunikat">Witaj! Spróbuj wydostać się z serwerowni.</p>
+
+    <button id="nowa-gra">Rozpocznij / Zresetuj grę</button>
+  </main>
 </body>
 </html>

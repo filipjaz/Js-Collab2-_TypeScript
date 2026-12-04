@@ -1,0 +1,24 @@
+{
+  "name": "js-collab2-_typescript",
+  "version": "1.0.0",
+  "description": "Second collab",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/filipjaz/Js-Collab2-_TypeScript.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/filipjaz/Js-Collab2-_TypeScript/issues"
+  },
+  "homepage": "https://github.com/filipjaz/Js-Collab2-_TypeScript#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

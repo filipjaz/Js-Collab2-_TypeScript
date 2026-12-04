@@ -1,0 +1,56 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f3f5;
+  margin: 0;
+  padding: 30px 15px;
+  color: #222;
+}
+
+main {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 25px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  text-align: center;
+  margin-top: 0;
+}
+
+h2 {
+  margin-top: 25px;
+  font-size: 19px;
+}
+
+p {
+  margin: 10px 0;
+}
+
+button {
+  padding: 9px 13px;
+  margin: 4px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #e9ecef;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #dce1e6;
+}
+
+#komunikat {
+  padding: 12px;
+  background: #f1f3f5;
+  border-radius: 5px;
+  min-height: 20px;
+}
+
+#nowa-gra {
+  margin-top: 20px;
+  background: #dbeafe;
+  border-color: #bfdbfe;
+}

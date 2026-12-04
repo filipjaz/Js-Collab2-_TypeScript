@@ -8,10 +8,10 @@
   czyStan,
   type Stan_gry,
   type Wynik,
- } from "./engine";
+ } from "./engine.js";
 
 interface GraAPI {
-  idz: (kierunek: string): Wynik;
+  idz(kierunek: string): Wynik;
   akcja(co: string): Wynik;
   status(): Stan_gry;
   mapa(): void;
@@ -58,6 +58,8 @@ function idz(kierunek: string): Wynik {
 function akcja(co: string): Wynik {
   return wykonaj(co);
 }
+
+
 
 function nazwaPokoju(numer: number): string {
   const pokoj = znajdzPokoj(numer);
@@ -182,7 +184,7 @@ function importuj(tekst: string): boolean {
 
   const dane=pakiet as Record<string, unknown>;
 
-  if (pakiet.wersja !== 1 && pakiet.wersja !== 2) {
+  if (dane.wersja !== 1 && dane.wersja !== 2) {
     console.log("Blad importu: nieobslugiwana wersja zapisu.");
     return false;
   }
@@ -190,7 +192,7 @@ function importuj(tekst: string): boolean {
     let s: unknown=dane.stan;
 
   // Zapis w wersji 1 nie zna Kaszubowni, wiec uzupelniamy brakujace pole.
-  if (pakiet.wersja === 1 && s !== null && typeof s === "object" && !Array.isArray(s)) {
+  if (dane.wersja === 1 && s !== null && typeof s === "object" && !Array.isArray(s)) {
     s = { ...(s as Record<string, unknown>), kaszubowanie: false };
   }
 
@@ -233,3 +235,56 @@ window.gra = {
 };
 
 console.log('Gra gotowa. Wpisz gra.pomoc().');
+
+
+function aktualizujWidok(tekst: string): void {
+  document.getElementById("pokoj")!.textContent = nazwaPokoju(stan.pokoj);
+  document.getElementById("energia")!.textContent = stan.energia + " / " + MAKS_ENERGIA;
+  document.getElementById("karta")!.textContent = stan.karta ? "Tak" : "Nie";
+  document.getElementById("bezpiecznik")!.textContent = stan.bezpiecznik ? "Tak" : "Nie";
+  document.getElementById("zasilanie")!.textContent = stan.zasilanie ? "Włączone" : "Wyłączone";
+  document.getElementById("kaszubowanie")!.textContent = stan.kaszubowanie ? "Tak" : "Nie";
+  document.getElementById("komunikat")!.textContent = tekst;
+}
+
+document.getElementById("lewo")!.addEventListener("click", () => {
+  const wynik = idz("lewo");
+  aktualizujWidok(wynik.komunikat);
+});
+
+document.getElementById("prawo")!.addEventListener("click", () => {
+  const wynik = idz("prawo");
+  aktualizujWidok(wynik.komunikat);
+});
+
+document.getElementById("karta-akcja")!.addEventListener("click", () => {
+  const wynik = akcja("karta");
+  aktualizujWidok(wynik.komunikat);
+});
+
+document.getElementById("bezpiecznik-akcja")!.addEventListener("click", () => {
+  const wynik = akcja("bezpiecznik");
+  aktualizujWidok(wynik.komunikat);
+});
+
+document.getElementById("napraw")!.addEventListener("click", () => {
+  const wynik = akcja("napraw");
+  aktualizujWidok(wynik.komunikat);
+});
+
+document.getElementById("wyjdz")!.addEventListener("click", () => {
+  const wynik = akcja("wyjdz");
+  aktualizujWidok(wynik.komunikat);
+});
+
+document.getElementById("kaszubuj")!.addEventListener("click", () => {
+  const wynik = akcja("kaszubuj");
+  aktualizujWidok(wynik.komunikat);
+});
+
+document.getElementById("nowa-gra")!.addEventListener("click", () => {
+  start();
+  aktualizujWidok("Rozpoczęto nową grę!");
+});
+
+aktualizujWidok("Witaj! Spróbuj wydostać się z serwerowni.");
